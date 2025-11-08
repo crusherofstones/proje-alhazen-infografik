@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proje Alhazen - İnfografik Fizibilite Raporu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+            color: #1A202C;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center my-8 md:my-12">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-[#1A202C]">Proje Alhazen</h1>
+            <p class="text-xl md:text-2xl text-[#4A5568] mt-2">Akıllı Gözlük Girişimi - Veri Odaklı Fizibilite İnfografiği</p>
+        </header>
+
+        <section id="problem" class="mb-12">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Pazardaki Boşluk: Fonksiyon vs. Estetik</h2>
+                <p class="text-lg text-[#4A5568] mb-6">Mevcut akıllı gözlük pazarı, kullanıcı beklentilerini karşılamakta zorlanıyor. Estetikten ödün veren kaba tasarımlar veya teknik açıdan yetersiz kalan şık ürünler arasında bir kutuplaşma var.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="stat-card">
+                        <div class="stat-number text-[#DC3545]">68%</div>
+                        <div class="stat-label text-[#DC3545]">"Kaba Tasarım"</div>
+                        <p class="text-base text-[#4A5568] mt-2">Potansiyel kullanıcıların %68'i mevcut tasarımları "sosyal olarak kabul edilemez" ve "günlük kullanım için kaba" buluyor.</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number text-[#FFC107]">45%</div>
+                        <div class="stat-label text-[#FFC107]">"Yetersiz Fonksiyon"</div>
+                        <p class="text-base text-[#4A5568] mt-2">Modaya uygun görünen ürünler ise kullanıcıların %45'i tarafından "fiyatına değmez" ve "teknik açıdan yetersiz" olarak görülüyor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Çözüm: 3 Aşamalı Ürün Ailesi</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#007BFF]">
+                    <h3 class="text-2xl font-bold">Alhazen Clarus</h3>
+                    <p class="font-semibold text-[#007BFF] mb-3">Ses Odaklı Model</p>
+                    <ul class="list-disc list-inside space-y-1 text-[#4A5568]">
+                        <li>Kamerasız (Gizlilik odaklı)</li>
+                        <li>Yüksek kaliteli açık kulak hoparlör (>80dB)</li>
+                        <li>2'li mikrofon dizisi</li>
+                        <li>Sesli asistan entegrasyonu</li>
+                        <li>Hedef Fiyat: $249 - $299</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#00C49F]">
+                    <h3 class="text-2xl font-bold">Alhazen Obscura</h3>
+                    <p class="font-semibold text-[#00C49F] mb-3">Kamera Odaklı Ana Model</p>
+                    <ul class="list-disc list-inside space-y-1 text-[#4A5568]">
+                        <li>Yüksek çözünürlüklü 12MP kamera</li>
+                        <li>3'lü gürültü engelleyici mikrofon (>65dB SNR)</li>
+                        <li>90 dakika aktif kullanım pil ömrü</li>
+                        <li>Tüm Clarus özellikleri</li>
+                        <li>Hedef Fiyat: $399 - $499</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg p-6 border-t-4 border-[#FFC107]">
+                    <h3 class="text-2xl font-bold">Alhazen Lumina</h3>
+                    <p class="font-semibold text-[#FFC107] mb-3">Premium AR Modeli (Ay 24+)</p>
+                    <ul class="list-disc list-inside space-y-1 text-[#4A5568]">
+                        <li>Göz içi Micro-Display (>30° FoV)</li>
+                        <li>EMG/IMU tabanlı kontrol bilekliği</li>
+                        <li>Snapdragon AR serisi işlemci</li>
+                        <li>Tüm Obscura özellikleri</li>
+                        <li>Hedef Fiyat: $999 - $1499</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="market" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Pazar Fırsatı ve Hedef Kitle</h2>
+            <p class="text-lg text-[#4A5568] mb-8 max-w-3xl mx-auto text-center">Küresel akıllı gözlük pazarı, %20.4'lük bileşik yıllık büyüme oranı (CAGR) ile katlanarak büyüyor. Alhazen, bu pazarın üç kilit segmentini hedefliyor.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Küresel Pazar Büyüme Projeksiyonu (Milyar USD)</h3>
+                    <div class="chart-container">
+                        <canvas id="marketGrowthChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Hedef Kitle Segmentasyonu</h3>
+                    <div class="chart-container" style="height: 300px; max-height: 350px;">
+                        <canvas id="audienceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="competition" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Rekabet Analizi</h2>
+            <p class="text-lg text-[#4A5568] mb-8 max-w-3xl mx-auto text-center">Pazar, birkaç büyük oyuncu tarafından domine edilmiş durumda. Ancak, Fiyat/Performans ve Memnuniyet/Estetik ekseninde belirgin bir boşluk bulunmaktadır. Alhazen, yüksek memnuniyeti rekabetçi bir fiyatla sunmayı hedeflemektedir.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Tahmini Pazar Payı (2025)</h3>
+                    <div class="chart-container" style="height: 400px; max-height: 450px;">
+                        <canvas id="marketShareChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">Fiyat vs. Kullanıcı Memnuniyeti (5 Üzerinden)</h3>
+                    <div class="chart-container" style="height: 400px; max-height: 450px;">
+                        <canvas id="priceSatisfactionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="roadmap" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-10">24 Aylık Yol Haritası (MVP)</h2>
+            <div class="relative max-w-3xl mx-auto p-4 md:p-10">
+                <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-1 bg-[#007BFF] -translate-x-1/2"></div>
+
+                <div class="relative mb-10">
+                    <div class="absolute w-8 h-8 bg-[#007BFF] rounded-full left-4 md:left-1/2 -translate-x-1/2 top-1 border-4 border-white"></div>
+                    <div class="ml-12 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-sm text-[#007BFF]">FAZ 1 (AY 0-6)</span>
+                            <h3 class="text-xl font-bold mt-1">Kurulum, Eğitim ve Konsept</h3>
+                            <p class="text-[#4A5568] mt-2">Ekip kurulumu, tersine mühendislik, FDM ergonomi prototipleri ve TÜBİTAK 1512 BİGG başvurusu.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative mb-10">
+                    <div class="absolute w-8 h-8 bg-[#007BFF] rounded-full left-4 md:left-1/2 -translate-x-1/2 top-1 border-4 border-white"></div>
+                    <div class="ml-12 md:ml-auto md:w-1/2 md:pl-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-sm text-[#007BFF]">FAZ 2 (AY 7-12)</span>
+                            <h3 class="text-xl font-bold mt-1">"Çalışan" Prototip (Alfa)</h3>
+                            <p class="text-[#4A5568] mt-2">İlk özel PCB (V1) tasarımı, 10 adet Alfa V1.0 montajı ve ilk kullanıcı testleri (Geri bildirim > 3.5/5 hedefi).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative mb-10">
+                    <div class="absolute w-8 h-8 bg-[#007BFF] rounded-full left-4 md:left-1/2 -translate-x-1/2 top-1 border-4 border-white"></div>
+                    <div class="ml-12 md:ml-0 md:w-1/2 md:pr-8 md:text-right">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-sm text-[#007BFF]">FAZ 3 (AY 13-18)</span>
+                            <h3 class="text-xl font-bold mt-1">"Üretilebilir" Prototip (Beta)</h3>
+                            <p class="text-[#4A5568] mt-2">Miniatürleştirme (6 katmanlı rigid-flex PCB V2), 50 adet Beta V2.0 üretimi, sesli komut entegrasyonu.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="absolute w-8 h-8 bg-[#007BFF] rounded-full left-4 md:left-1/2 -translate-x-1/2 top-1 border-4 border-white"></div>
+                    <div class="ml-12 md:ml-auto md:w-1/2 md:pl-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <span class="font-bold text-sm text-[#007BFF]">FAZ 4 (AY 19-24)</span>
+                            <h3 class="text-xl font-bold mt-1">Pilot Üretim ve Yatırım</h3>
+                            <p class="text-[#4A5568] mt-2">CE/FCC testleri, Kickstarter kampanyası (>100k USD hedefi), ilk 1000 adetlik pilot üretim ve Tohum Turu görüşmeleri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="financials" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Finansal Projeksiyon ve Bütçe</h2>
+            <p class="text-lg text-[#4A5568] mb-8 max-w-3xl mx-auto text-center">İlk 24 ay için ~2.165 Milyon TL'lik net bir bütçeye ihtiyaç duyulmaktadır. Bu bütçe, Ar-Ge, prototipleme ve ekip desteği üzerine odaklanmıştır. Lansman sonrası ilk yıl için gelir hedefimiz 750.000 USD'dir.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold mb-4 text-center">24 Aylık Bütçe Dağılımı (Toplam: 2.165M TL)</h3>
+                    <div class="chart-container" style="height: 300px; max-height: 350px;">
+                        <canvas id="budgetChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col justify-center space-y-6">
+                    <h3 class="text-xl font-semibold mb-2 text-center">Lansman Sonrası İlk Yıl Hedefleri</h3>
+                    <div class="stat-card border-l-4 border-[#00C49F]">
+                        <div class="stat-number text-[#00C49F]">2.250</div>
+                        <div class="stat-label">Toplam Satış (Adet)</div>
+                        <p class="text-sm text-[#4A5568]">(Clarus: 1.500, Obscura: 750)</p>
+                    </div>
+                    <div class="stat-card border-l-4 border-[#007BFF]">
+                        <div class="stat-number text-[#007BFF]">~$750K</div>
+                        <div class="stat-label">Gelir Hedefi (USD)</div>
+                    </div>
+                    <div class="stat-card border-l-4 border-[#FFC107]">
+                        <div class="stat-number text-[#FFC107]">~$442K</div>
+                        <div class="stat-label">Brüt Kâr Hedefi (USD)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="risks" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-8">Risk Analizi</h2>
+            <p class="text-lg text-[#4A5568] mb-8 max-w-3xl mx-auto text-center">Her iddialı projede olduğu gibi, teknik, finansal ve pazar riskleri mevcuttur. En kritik risk, pil ömrü ve termal yönetimdir.</p>
+            <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+                <h3 class="text-xl font-semibold mb-4 text-center">Öncelikli Riskler (Skor = Olasılık * Etki)</h3>
+                <div class="chart-container" style="height: 400px; max-height: 450px;">
+                    <canvas id="riskChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center my-12">
+            <div class="stat-card max-w-2xl mx-auto bg-gradient-to-r from-[#007BFF] to-[#00C49F] text-white">
+                <div class="stat-number">>45%</div>
+                <div class="stat-label">Beklenen İç Verim Oranı (IRR)</div>
+                <p class="text-2xl font-bold mt-4">Nihai Değerlendirme: YÜKSEK POTANSİYELLİ / FİZİBİLDİR</p>
+            </div>
+            <p class="text-sm text-gray-500 mt-8">Proje Alhazen Fizibilite Raporu | 8 Kasım 2025</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const palet = {
+                blue: '#007BFF',
+                teal: '#00C49F',
+                yellow: '#FFC107',
+                red: '#DC3545',
+                gray: '#6C757D',
+                dark: '#1A202C'
+            };
+
+            const processLabels = (labels, maxWidth = 16) => {
+                return labels.map(label => {
+                    if (typeof label !== 'string' || label.length <= maxWidth) {
+                        return label;
+                    }
+                    
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+
+                    for (const word of words) {
+                        const testLine = (currentLine + ' ' + word).trim();
+                        if (testLine.length > maxWidth && currentLine.length > 0) {
+                            lines.push(currentLine.trim());
+                            currentLine = word;
+                        } else {
+                            currentLine = testLine;
+                        }
+                    }
+                    if (currentLine) {
+                        lines.push(currentLine.trim());
+                    }
+                    return lines.length > 0 ? lines : [label];
+                });
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const defaultChartOptions = {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { size: 12 },
+                            color: palet.dark,
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        enabled: true,
+                        backgroundColor: 'rgba(0,0,0,0.8)',
+                        titleFont: { size: 14, weight: 'bold' },
+                        bodyFont: { size: 12 },
+                        padding: 12,
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+
+            const marketGrowthCtx = document.getElementById('marketGrowthChart').getContext('2d');
+            new Chart(marketGrowthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2026', '2028', '2030'],
+                    datasets: [{
+                        label: 'Pazar Hacmi (Milyar USD)',
+                        data: [0.878, 1.5, 2.5, 4.12],
+                        backgroundColor: 'rgba(0, 123, 255, 0.1)',
+                        borderColor: palet.blue,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.3
+                    }]
+                },
+                options: { ...defaultChartOptions, plugins: { ...defaultChartOptions.plugins, legend: { display: false } } }
+            });
+
+            const audienceCtx = document.getElementById('audienceChart').getContext('2d');
+            new Chart(audienceCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: processLabels(['Günlük Kullanıcılar (Ses)', 'İçerik Üreticiler (Kamera)', 'Geliştiriciler & Prosumerlar (AR)']),
+                    datasets: [{
+                        label: 'Pazar Payı',
+                        data: [45, 35, 20],
+                        backgroundColor: [palet.blue, palet.teal, palet.yellow],
+                        borderColor: '#F0F4F8',
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...defaultChartOptions, cutout: '60%' }
+            });
+
+            const marketShareCtx = document.getElementById('marketShareChart').getContext('2d');
+            new Chart(marketShareCtx, {
+                type: 'bar',
+                data: {
+                    labels: processLabels(['Ray-Ban Meta', 'Xreal (Nreal) Air 2', 'Amazon Echo Frames', 'Vuzix Blade 2', 'Snap Spectacles 3']),
+                    datasets: [{
+                        label: 'Tahmini Pazar Payı (%)',
+                        data: [40, 25, 15, 8, 2],
+                        backgroundColor: [palet.blue, palet.teal, palet.yellow, palet.gray, palet.red],
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    indexAxis: 'y',
+                    plugins: { ...defaultChartOptions.plugins, legend: { display: false } }
+                }
+            });
+
+            const priceSatisfactionCtx = document.getElementById('priceSatisfactionChart').getContext('2d');
+            const scatterData = [
+                { x: 299, y: 3.8, label: 'Ray-Ban Meta' },
+                { x: 269, y: 3.5, label: 'Amazon Echo Frames' },
+                { x: 399, y: 4.1, label: 'Xreal Air 2' },
+                { x: 1299, y: 4.0, label: 'Vuzix Blade 2' },
+                { x: 380, y: 3.0, label: 'Snap Spectacles 3' }
+            ];
+            new Chart(priceSatisfactionCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'Rakipler',
+                        data: scatterData,
+                        backgroundColor: palet.blue,
+                        pointRadius: 10,
+                        pointHoverRadius: 15
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    plugins: {
+                        ...defaultChartOptions.plugins,
+                        legend: { display: false },
+                        tooltip: {
+                            ...defaultChartOptions.plugins.tooltip,
+                            callbacks: {
+                                title: (tooltipItems) => {
+                                    const index = tooltipItems[0].dataIndex;
+                                    return scatterData[index].label;
+                                },
+                                label: (tooltipItem) => {
+                                    const dataPoint = tooltipItem.raw;
+                                    return [`Fiyat: $${dataPoint.x}`, `Memnuniyet: ${dataPoint.y} / 5`];
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: { display: true, text: 'Fiyat (USD)', color: palet.dark, font: { weight: 'bold' } }
+                        },
+                        y: {
+                            title: { display: true, text: 'Kullanıcı Memnuniyeti (5 Üzerinden)', color: palet.dark, font: { weight: 'bold' } },
+                            min: 2.5,
+                            max: 5
+                        }
+                    }
+                }
+            });
+
+            const budgetCtx = document.getElementById('budgetChart').getContext('2d');
+            new Chart(budgetCtx, {
+                type: 'pie',
+                data: {
+                    labels: processLabels(['Ekip Desteği', 'Prototipleme', 'Ar-Ge Donanım', 'Yasal & Pazarlama', 'Beklenmedik Giderler', 'Lisans & Altyapı']),
+                    datasets: [{
+                        label: 'Bütçe Payı (%)',
+                        data: [38.8, 17.1, 16.4, 15.0, 9.2, 3.5],
+                        backgroundColor: [palet.blue, palet.teal, palet.yellow, palet.gray, '#B5B9C0', palet.dark],
+                        borderColor: '#F0F4F8',
+                        borderWidth: 4
+                    }]
+                },
+                options: defaultChartOptions
+            });
+
+            const riskCtx = document.getElementById('riskChart').getContext('2d');
+            new Chart(riskCtx, {
+                type: 'bar',
+                data: {
+                    labels: processLabels([
+                        'R1: Teknik (Pil/Termal)', 
+                        'R4: Teknik (Lumina AR)', 
+                        'R3: Finansal (Hibe/Kur)', 
+                        'R5: Pazar (Apple/Meta)', 
+                        'R2: Operasyonel (Ekip)', 
+                        'R6: Yasal (Gizlilik)'
+                    ]),
+                    datasets: [{
+                        label: 'Risk Skoru (Max 25)',
+                        data: [20, 15, 12, 12, 10, 9],
+                        backgroundColor: [
+                            palet.red, 
+                            '#F87171', 
+                            palet.yellow, 
+                            palet.yellow, 
+                            palet.gray, 
+                            palet.gray
+                        ],
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    indexAxis: 'y',
+                    plugins: { ...defaultChartOptions.plugins, legend: { display: false } },
+                    scales: {
+                        x: {
+                            max: 25,
+                            title: { display: true, text: 'Risk Skoru', color: palet.dark, font: { weight: 'bold' } }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
